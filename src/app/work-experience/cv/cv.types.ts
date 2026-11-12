@@ -2,7 +2,12 @@ import type { Locale } from '@/i18n/config';
 
 export type GenerateCvMarkdownParams = {
   locale: Locale;
-  templatePdfBase64: string;
+
+  /**
+   * Optional vacancy text used to steer selection and terminology.
+   * No caller supplies it yet; reserved for future job-tailored CVs.
+   */
+  jobDescription?: string;
 };
 
 export type CvActionSuccess = {
@@ -17,13 +22,7 @@ export type CvActionFailure = {
 
 export type CvActionResult = CvActionSuccess | CvActionFailure;
 
-export type ResumeFactType =
-  | 'achievement'
-  | 'responsibility'
-  | 'scope'
-  | 'leadership'
-  | 'technical'
-  | 'business';
+export type ResumeFactType = 'achievement' | 'responsibility' | 'scope' | 'leadership' | 'technical' | 'business';
 
 export type ResumeFact = {
   id: string;
@@ -41,7 +40,6 @@ export type ResumeFact = {
    * this fact is relevant to a particular vacancy.
    */
   tags: string[];
-
 
   /**
    * 1-10: intrinsic value of this fact for a resume.

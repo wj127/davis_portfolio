@@ -181,8 +181,12 @@ const renderBlock = (token: Token, key: string) => {
   }
 };
 
+// The built-in Helvetica fonts only support WinAnsi encoding, so glyphs outside it
+// (like the arrow in "Technical Lead → CTO") would render as garbage characters.
+const replaceUnsupportedGlyphs = (markdown: string) => markdown.replace(/\u2192/g, '->');
+
 export const markdownToPdfBuffer = async (markdown: string) => {
-  const tokens = marked.lexer(markdown);
+  const tokens = marked.lexer(replaceUnsupportedGlyphs(markdown));
 
   const documentElement = (
     <Document>

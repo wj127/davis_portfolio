@@ -100,7 +100,7 @@ export const hainokEN: ResumeRole = {
     {
       id: 'hainok-costs',
       statement:
-        'Own technical-cost control and forecasting. For example, migrate all data from ELasticSearch to Atlas Search indexes to reduce costs in around 200 euros a month and having one source of truth for the data, synced.',
+        'Own technical-cost control and forecasting. For example, migrated all data from Elasticsearch to Atlas Search indexes, reducing costs by around €200/month and keeping a single, synced source of truth for the data.',
       type: 'business',
       tags: ['cost-control', 'budgeting', 'forecasting', 'infrastructure-costs'],
       priority: 6,
@@ -134,7 +134,7 @@ export const hainokEN: ResumeRole = {
 
     {
       id: 'hainok-revenue-growth',
-      statement: 'Increased revenue by 30% this year by fulfilling customer needs.',
+      statement: 'Increased revenue by 30% in 2026 by fulfilling customer needs.',
       type: 'business',
       tags: ['revenue-growth', 'customer-needs', 'customer-satisfaction', 'customer-retention'],
       priority: 10,
@@ -303,7 +303,7 @@ export const hainokES: ResumeRole = {
 
     {
       id: 'hainok-revenue-growth',
-      statement: 'Aumenté los ingresos un 30% este año satisfaciendo las necesidades de los clientes.',
+      statement: 'Aumenté los ingresos un 30% en 2026 satisfaciendo las necesidades de los clientes.',
       type: 'business',
       tags: ['revenue-growth', 'customer-needs', 'customer-satisfaction', 'customer-retention'],
       priority: 10,

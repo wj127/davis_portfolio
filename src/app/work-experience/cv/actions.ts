@@ -1,14 +1,12 @@
 'use server';
 
 import { head, put } from '@vercel/blob';
-import { headers } from 'next/headers';
 import { getLocale } from 'next-intl/server';
 import { locales, type Locale } from '@/i18n/config';
 import { generateCvMarkdown } from '@/app/work-experience/cv/generate-cv-markdown';
 import { markdownToPdfBuffer } from '@/app/work-experience/cv/markdown-to-pdf';
 import { buildCvBlobKey, buildCvDownloadPath } from '@/app/work-experience/cv/cv-storage';
 
-const TEMPLATE_PDF_PATHNAME = 'cv-template.pdf';
 const CV_REGEN_SECRET = process.env.CV_REGEN_SECRET;
 
 const isValidLocale = (candidate: string): candidate is Locale => (locales as readonly string[]).includes(candidate);
@@ -31,27 +29,6 @@ const cvBlobExists = async (blobKey: string) => {
   }
 };
 
-// The template lives in /public and is served statically, so on serverless we read
-// it back over HTTP using the incoming request's own host instead of the filesystem.
-const fetchTemplatePdfBase64 = async () => {
-  const headerStore = await headers();
-  const host = headerStore.get('host');
-  if (!host) {
-    throw new Error('Unable to resolve request host to fetch the CV template.');
-  }
-
-  const protocol = headerStore.get('x-forwarded-proto') ?? (host.startsWith('localhost') ? 'http' : 'https');
-  const templateUrl = `${protocol}://${host}/${TEMPLATE_PDF_PATHNAME}`;
-
-  const response = await fetch(templateUrl);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch CV template (${response.status}) from ${templateUrl}.`);
-  }
-
-  const arrayBuffer = await response.arrayBuffer();
-  return Buffer.from(arrayBuffer).toString('base64');
-};
-
 export async function getOrGenerateCvPdf(requestedLocale: string, regenToken: string | null) {
   try {
     const locale: Locale = isValidLocale(requestedLocale) ? requestedLocale : ((await getLocale()) as Locale);
@@ -62,8 +39,7 @@ export async function getOrGenerateCvPdf(requestedLocale: string, regenToken: st
       return { success: true, url: buildCvDownloadPath(locale) };
     }
 
-    const templatePdfBase64 = await fetchTemplatePdfBase64();
-    const markdown = await generateCvMarkdown({ locale, templatePdfBase64 });
+    const markdown = await generateCvMarkdown({ locale });
     const pdfBuffer = await markdownToPdfBuffer(markdown);
 
     await put(blobKey, pdfBuffer, {
