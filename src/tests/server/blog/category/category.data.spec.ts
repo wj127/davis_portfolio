@@ -37,7 +37,7 @@ describe('getCategoryPosts', () => {
     expect(result.posts).toHaveLength(6);
   });
 
-  it('should return the next paginated result of posts', async () => {
+  it('should return the next paginated result of posts4', async () => {
     // Given
     const posts = createCategoryPosts('category-1', 6);
     inMemoryClient.setData(POSTS_BY_CATEGORY_QUERY, { posts, total: posts.length });
@@ -55,6 +55,7 @@ describe('getCategoryPosts', () => {
     expect(newResult.nextCursor.lastPublishedAt).not.toEqual(result.nextCursor.lastPublishedAt);
     expect(newResult.nextCursor.lastId).not.toEqual(result.nextCursor.lastId);
     expect(newResult.posts).not.toEqual(result.posts);
+    expect(newResult.nextCursor.hasMore).toBeTruthy();
   });
 
   it('should return empty cursor if there are no more posts', async () => {
