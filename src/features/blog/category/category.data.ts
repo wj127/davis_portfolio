@@ -20,6 +20,7 @@ type CategoryPost = {
 type CategoryPostsResult = {
   posts: CategoryPost[];
   total: number;
+  hasMore: boolean;
 };
 
 const isMissingCursorValue = (cursorValue: string | number | null | undefined) =>
@@ -46,10 +47,15 @@ export const getCategoryPosts = async (
   });
 
   const nextCursor: { lastPublishedAt: string | null; lastId: string | null } = { lastPublishedAt: null, lastId: null };
-  if (categoryPosts.posts?.length) {
+  const hasMore = categoryPosts.posts?.length === 7;
+  if (hasMore) {
+    nextCursor.lastPublishedAt = categoryPosts.posts[categoryPosts.posts.length - 2].publishedAt;
+    nextCursor.lastId = categoryPosts.posts[categoryPosts.posts.length - 2]._id;
+    return { posts: categoryPosts.posts.slice(0, 6), total: categoryPosts.total, nextCursor, hasMore };
+  } else if (categoryPosts.posts?.length > 0) {
     nextCursor.lastPublishedAt = categoryPosts.posts[categoryPosts.posts.length - 1].publishedAt;
     nextCursor.lastId = categoryPosts.posts[categoryPosts.posts.length - 1]._id;
   }
 
-  return { ...categoryPosts, nextCursor };
+  return { ...categoryPosts, nextCursor, hasMore };
 };

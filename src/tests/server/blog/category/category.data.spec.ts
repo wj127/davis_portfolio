@@ -19,7 +19,8 @@ describe('getCategoryPosts', () => {
 
   it('should return the latest posts, total count and next cursor for a given category id', async () => {
     // Given
-    const newPosts = createCategoryPosts('category-1', 6);
+    const newPosts = createCategoryPosts('category-1', 7);
+    const postsToBeReturned = newPosts.slice(0, 6);
     inMemoryClient.setData(POSTS_BY_CATEGORY_QUERY, { posts: newPosts, total: newPosts.length });
 
     // When
@@ -27,22 +28,23 @@ describe('getCategoryPosts', () => {
 
     // Then
     expect(result).toEqual({
-      posts: newPosts,
+      posts: postsToBeReturned,
       total: newPosts.length,
       nextCursor: {
-        lastPublishedAt: newPosts[newPosts.length - 1].publishedAt,
-        lastId: newPosts[newPosts.length - 1]._id,
+        lastPublishedAt: newPosts[newPosts.length - 2].publishedAt,
+        lastId: newPosts[newPosts.length - 2]._id,
       },
+      hasMore: true,
     });
     expect(result.posts).toHaveLength(6);
   });
 
-  it('should return the next paginated result of posts4', async () => {
+  it('should return the next paginated result of posts', async () => {
     // Given
-    const posts = createCategoryPosts('category-1', 6);
+    const posts = createCategoryPosts('category-1', 7);
     inMemoryClient.setData(POSTS_BY_CATEGORY_QUERY, { posts, total: posts.length });
     const result = await getCategoryPosts('category-1');
-    const newPosts = createCategoryPosts('category-1', 6, 6);
+    const newPosts = createCategoryPosts('category-1', 7, 7);
     inMemoryClient.setData(POSTS_BY_CATEGORY_QUERY, { posts: newPosts, total: newPosts.length });
 
     // When
@@ -55,7 +57,19 @@ describe('getCategoryPosts', () => {
     expect(newResult.nextCursor.lastPublishedAt).not.toEqual(result.nextCursor.lastPublishedAt);
     expect(newResult.nextCursor.lastId).not.toEqual(result.nextCursor.lastId);
     expect(newResult.posts).not.toEqual(result.posts);
-    expect(newResult.nextCursor.hasMore).toBeTruthy();
+    expect(newResult.hasMore).toBeTruthy();
+  });
+
+  it('should return hasMore to false when the pagination is done', async () => {
+    // Given
+    const posts = createCategoryPosts('category-1', 6);
+    inMemoryClient.setData(POSTS_BY_CATEGORY_QUERY, { posts, total: posts.length });
+
+    // When
+    const result = await getCategoryPosts('category-1');
+
+    // Then
+    expect(result.hasMore).toBeFalsy();
   });
 
   it('should return empty cursor if there are no more posts', async () => {
