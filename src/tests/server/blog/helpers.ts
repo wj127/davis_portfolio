@@ -92,3 +92,24 @@ export const createPosts = (posts: typeof LATEST_POSTS, numberOfPosts: number) =
   }
   return posts;
 };
+
+export const createCategoryPosts = (categoryId: string, numberOfPosts: number, offset = 0) => {
+  const categoryPosts = [];
+  for (let index = offset; index < numberOfPosts + offset; index++) {
+    categoryPosts.push({
+      _id: `${index}`,
+      title: `Post ${index}`,
+      slug: `post-${index}`,
+      publishedAt: subDays(new Date(), index + 1).toISOString(),
+      primaryCategory: {
+        _ref: categoryId,
+      },
+      estimatedReadingTime: Math.floor(Math.random() * 10) + 1,
+      coverImage: {},
+      excerpt: `Excerpt for Post ${index}`,
+      hasAudio: Math.random() < 0.5,
+      hasVideo: Math.random() < 0.5,
+    });
+  }
+  return categoryPosts;
+};
