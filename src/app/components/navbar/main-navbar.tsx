@@ -78,6 +78,10 @@ export const MainNavbar: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   };
 
   const getActiveLabel = () => {
+    if (pathname === '/blog' || pathname.startsWith('/blog/')) {
+      return mainNavbarTranslations('blogShort');
+    }
+
     switch (pathname) {
       case '/':
         return mainNavbarTranslations('homeShort');
@@ -85,8 +89,6 @@ export const MainNavbar: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
         return mainNavbarTranslations('workExperienceShort');
       case '/about-me':
         return mainNavbarTranslations('aboutMeShort');
-      case '/blog':
-        return mainNavbarTranslations('blogShort');
       default:
         return mainNavbarTranslations('menu');
     }
@@ -225,7 +227,7 @@ const CustomLink: React.FC<React.ComponentProps<typeof Link> & { isDisabled: boo
   ...props
 }) => {
   const pathname = usePathname();
-  const isActive = href === pathname;
+  const isActive = href === pathname || pathname.includes(String(href));
 
   return (
     <NavigationMenu.Link asChild active={isActive}>
