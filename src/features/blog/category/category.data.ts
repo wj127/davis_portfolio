@@ -4,6 +4,7 @@ import { client } from '@/sanity/client';
 import { POSTS_BY_CATEGORY_QUERY } from '@/sanity/queries/posts.query';
 import { cacheLife } from 'next/cache';
 import { toSeconds } from 'duration-fns';
+import { CategoryPostPaginationParams } from '@/types/category';
 
 type CategoryPost = {
   _id: string;
@@ -26,10 +27,7 @@ type CategoryPostsResult = {
 const isMissingCursorValue = (cursorValue: string | number | null | undefined) =>
   cursorValue === undefined || cursorValue === null || cursorValue === '';
 
-export const getCategoryPosts = async (
-  categoryId: string,
-  cursor?: { lastPublishedAt?: string; lastId?: string | number },
-) => {
+export const getCategoryPosts = async (categoryId: string, cursor?: CategoryPostPaginationParams['cursor']) => {
   cacheLife({
     stale: toSeconds({ minutes: 25 }),
     revalidate: toSeconds({ hours: 1 }),
