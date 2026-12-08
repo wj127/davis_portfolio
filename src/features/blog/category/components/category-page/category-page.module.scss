@@ -1,0 +1,220 @@
+@import 'src/styles/varibales';
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+  background: $blog-page;
+  color: $blog-text-strong;
+
+  ::selection {
+    background: rgba(113, 226, 244, 0.32);
+    color: $blog-text-strong;
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 108px 20px 72px;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    box-sizing: content-box;
+    padding: 148px 32px 72px;
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid $blog-stroke;
+  border-radius: 8px;
+  background: $blog-surface;
+  color: $blog-text-strong;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: normal;
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+
+  img {
+    flex-shrink: 0;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: $blog-accent;
+      background: $blog-surface-hover;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blog-accent;
+    outline-offset: 3px;
+  }
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid $blog-stroke;
+    border-radius: 12px;
+  }
+}
+
+.hero {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 10px;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    height: 350px;
+    border-radius: 0;
+  }
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center 72%;
+
+  @media screen and (max-width: 767px) {
+    transform: scale(1.55);
+    transform-origin: center 88%;
+  }
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 28%, rgba(51, 51, 51, 0) 89%);
+}
+
+.title {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  left: 16px;
+  margin: 0;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: $blog-text-strong;
+  text-wrap: balance;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    right: 24px;
+    left: 24px;
+    font-size: 48px;
+  }
+}
+
+.introCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    padding: 32px 24px 28px;
+  }
+}
+
+.description {
+  max-width: 740px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: $blog-text;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    font-size: 16px;
+    color: #fff;
+  }
+}
+
+.summary {
+  font-size: 13px;
+  line-height: 1.6;
+  color: $blog-text-muted;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    font-size: 12px;
+    color: #fff;
+  }
+}
+
+.archive {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.archiveHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid $blog-stroke;
+  font-size: 13px;
+  line-height: 1.6;
+  color: $blog-text-muted;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    font-size: 12px;
+  }
+}
+
+.archiveTitle {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+  color: inherit;
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+    min-width: 0;
+  }
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media screen and (min-width: 1100px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sentinel {
+  grid-column: 1 / -1;
+  height: 1px;
+}

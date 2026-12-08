@@ -296,6 +296,16 @@
       "title": "Browse by category",
       "description": "Browse by category. Start with what you’re curious about."
     },
+    "categoryPage": {
+      "audio": "Audio",
+      "video": "Video",
+      "back": "All categories",
+      "posts": "Published posts",
+      "sort": "Newest first",
+      "loading": "Loading more posts…",
+      "loadError": "Could not load more posts.",
+      "retry": "Try again"
+    },
     "postCount": "{count, plural, one {{formattedCount} published post} other {{formattedCount} published posts}}",
     "latestPosts": {
       "title": "Latest Posts",

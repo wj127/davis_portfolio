@@ -6,17 +6,7 @@ import { cacheLife } from 'next/cache';
 import { toSeconds } from 'duration-fns';
 import { CategoryPostPaginationParams } from '@/types/category';
 
-type CategoryPost = {
-  _id: string;
-  title: string;
-  slug: string;
-  coverImage?: object;
-  publishedAt: string;
-  estimatedReadingTime: number;
-  excerpt?: string;
-  hasAudio: boolean;
-  hasVideo: boolean;
-};
+import type { CategoryPost, CategoryPostsPage } from '@/features/blog/category/category.types';
 
 type CategoryPostsResult = {
   posts: CategoryPost[];
@@ -27,7 +17,10 @@ type CategoryPostsResult = {
 const isMissingCursorValue = (cursorValue: string | number | null | undefined) =>
   cursorValue === undefined || cursorValue === null || cursorValue === '';
 
-export const getCategoryPosts = async (categoryId: string, cursor?: CategoryPostPaginationParams['cursor']) => {
+export const getCategoryPosts = async (
+  categoryId: string,
+  cursor?: CategoryPostPaginationParams['cursor'],
+): Promise<CategoryPostsPage> => {
   cacheLife({
     stale: toSeconds({ minutes: 25 }),
     revalidate: toSeconds({ hours: 1 }),
