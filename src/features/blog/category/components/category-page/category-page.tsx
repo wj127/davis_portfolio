@@ -5,6 +5,7 @@ import { LagoonGlassBackground } from '@/features/blog/components/lagoon-glass-b
 import { getTranslations } from 'next-intl/server';
 import { categoryIconSources } from '@/features/blog/category/category.icons';
 import { CategoryIcon } from '@/features/blog/category/components/category-icon/category-icon';
+import { CategoryEmptyPosts } from '@/features/blog/category/components/category-empty-posts/category-empty-posts';
 import { CategoryPostList } from '@/features/blog/category/components/category-post-list/category-post-list';
 import styles from '@/features/blog/category/components/category-page/category-page.module.scss';
 import { getCategoryPosts } from '@/features/blog/category/category.data';
@@ -70,14 +71,18 @@ export const CategoryPage = async ({ category }: CategoryPageProps) => {
             <p>{categoryTranslations('categoryPage.sort')}</p>
           </div>
 
-          <CategoryPostList
-            initialPage={categoryPostsPageOne}
-            key={category._id}
-            categoryId={category._id}
-            categorySlug={category.slug}
-            postsClassName={styles.posts}
-            sentinelClassName={styles.sentinel}
-          />
+          {categoryPostsPageOne.posts.length === 0 ? (
+            <CategoryEmptyPosts publishedCount={categoryPostsPageOne.total} />
+          ) : (
+            <CategoryPostList
+              initialPage={categoryPostsPageOne}
+              key={category._id}
+              categoryId={category._id}
+              categorySlug={category.slug}
+              postsClassName={styles.posts}
+              sentinelClassName={styles.sentinel}
+            />
+          )}
         </section>
       </div>
     </div>

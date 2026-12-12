@@ -304,7 +304,9 @@
       "sort": "Newest first",
       "loading": "Loading more posts…",
       "loadError": "Could not load more posts.",
-      "retry": "Try again"
+      "retry": "Try again",
+      "emptyTitle": "No posts yet",
+      "emptyBody": "Nothing in this category yet. I’m still writing these notes."
     },
     "postCount": "{count, plural, one {{formattedCount} published post} other {{formattedCount} published posts}}",
     "latestPosts": {

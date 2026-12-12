@@ -304,7 +304,9 @@
       "sort": "Más recientes primero",
       "loading": "Cargando más publicaciones…",
       "loadError": "No se pudieron cargar más publicaciones.",
-      "retry": "Volver a intentar"
+      "retry": "Volver a intentar",
+      "emptyTitle": "Todavía no hay publicaciones",
+      "emptyBody": "En esta categoría todavía no hay nada. Sigo escribiendo estas notas."
     },
     "postCount": "{count, plural, one {{formattedCount} artículo publicado} other {{formattedCount} artículos publicados}}",
     "latestPosts": {
