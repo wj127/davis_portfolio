@@ -319,6 +319,21 @@
       "readingTime": "{minutes} min read",
       "aboutMe": "Get to know me"
     },
+    "postPage": {
+      "listen": "Listen to this article",
+      "narratedBy": "Narrated by MRDAVIS",
+      "play": "Play audio",
+      "pause": "Pause audio",
+      "timeline": "Audio timeline",
+      "playbackRate": "Playback speed {rate}",
+      "copy": "Copy",
+      "copied": "Copied",
+      "youtubeCaption": "YouTube video · Captions available",
+      "watchOnYouTube": "Watch on YouTube",
+      "relatedTitle": "Keep exploring",
+      "relatedDescription": "More from {category}.",
+      "backToCategory": "Back to {category}"
+    },
     "footer": {
       "copyright": "© {year} MRDAVIS · Built with curiosity.",
       "gitHub": "GitHub",

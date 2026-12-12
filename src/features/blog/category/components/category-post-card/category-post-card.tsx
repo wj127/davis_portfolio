@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
+import { formatBlogPublishedAt } from '@/features/blog/format-blog-date';
 import { CategoryIcon } from '@/features/blog/category/components/category-icon/category-icon';
 import { categoryIconSources, categoryMediumIcons } from '@/features/blog/category/category.icons';
 import type { CategoryPost } from '@/features/blog/category/category.types';
@@ -13,11 +14,13 @@ type CategoryPostCardProps = {
 };
 
 export const CategoryPostCard = ({ post, arriveIndex, categorySlug }: CategoryPostCardProps) => {
-  const t = useTranslations('Blog');
+  const categoryPostCardTranslations = useTranslations('Blog');
   const format = useFormatter();
   const media = [
-    ...(post.hasAudio ? [{ icon: 'headphones' as const, label: t('categoryPage.audio') }] : []),
-    ...(post.hasVideo ? [{ icon: 'video' as const, label: t('categoryPage.video') }] : []),
+    ...(post.hasAudio
+      ? [{ icon: 'headphones' as const, label: categoryPostCardTranslations('categoryPage.audio') }]
+      : []),
+    ...(post.hasVideo ? [{ icon: 'video' as const, label: categoryPostCardTranslations('categoryPage.video') }] : []),
   ];
   const titleId = `category-post-${post._id}`;
 
@@ -48,14 +51,9 @@ export const CategoryPostCard = ({ post, arriveIndex, categorySlug }: CategoryPo
           {post.excerpt && <p className={styles.excerpt}>{post.excerpt}</p>}
           <div className={styles.meta}>
             <p>
-              {format.dateTime(new Date(post.publishedAt), {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
-                timeZone: 'UTC',
-              })}
+              {formatBlogPublishedAt(format, post.publishedAt)}
               {post.estimatedReadingTime > 0 &&
-                ` · ${t('latestPosts.readingTime', { minutes: post.estimatedReadingTime })}`}
+                ` · ${categoryPostCardTranslations('latestPosts.readingTime', { minutes: post.estimatedReadingTime })}`}
             </p>
             {media.length > 0 && (
               <ul className={styles.media}>
@@ -73,7 +71,7 @@ export const CategoryPostCard = ({ post, arriveIndex, categorySlug }: CategoryPo
             )}
           </div>
           <span className={styles.action}>
-            {t('latestPosts.readPost')}
+            {categoryPostCardTranslations('latestPosts.readPost')}
             <CategoryIcon src={categoryIconSources.arrowUpRight} size={16} />
           </span>
         </div>

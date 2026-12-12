@@ -1,0 +1,84 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@/tests/client/test-utils';
+import { PostArticle } from '@/features/blog/category/post/components/post-article/post-article';
+import { post } from '@/tests/client/blog/category/helpers';
+
+const follows = (before: HTMLElement, after: HTMLElement) =>
+  Boolean(before.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+describe('post article', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('should stack the header, audio, and video before the body, with one page heading', () => {
+    // Given
+    render(<PostArticle post={post} />);
+
+    // When
+    const title = screen.getByRole('heading', { level: 1, name: post.title });
+    const listen = screen.getByText('Listen to this article');
+    const video = screen.getByTitle(post.title);
+    const paragraph = screen.getByText('A simple interface becomes a collection of exceptions.');
+
+    // Then
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(follows(title, listen)).toBe(true);
+    expect(follows(listen, video)).toBe(true);
+    expect(follows(video, paragraph)).toBe(true);
+    expect(screen.queryByRole('button', { name: /volume/i })).toBeNull();
+  });
+
+  it('should render body h1 under the page title and keep h2 through h6', () => {
+    // Given
+    render(<PostArticle post={post} />);
+
+    // Then
+    expect(screen.getByRole('heading', { level: 2, name: 'A body heading' }).tagName).toBe('H2');
+    expect(screen.getByRole('heading', { level: 2, name: 'Start with what the element does' }).tagName).toBe('H2');
+    expect(screen.getByRole('heading', { level: 3, name: 'Give the page a useful outline' }).tagName).toBe('H3');
+    expect(screen.getByRole('heading', { level: 4, name: 'Heading four' }).tagName).toBe('H4');
+    expect(screen.getByRole('heading', { level: 5, name: 'Heading five' }).tagName).toBe('H5');
+    expect(screen.getByRole('heading', { level: 6, name: 'Heading six' }).tagName).toBe('H6');
+    expect(screen.getByText('A component is only reusable if it still works.').closest('blockquote')).not.toBeNull();
+    expect(screen.getByText('Use a link for navigation.').closest('li')?.textContent).toContain(
+      'Use a link for navigation.',
+    );
+    expect(screen.getByRole('img', { name: 'Workbench photo' }).getAttribute('alt')).toBe('Workbench photo');
+    expect(screen.getByText('The workbench.').tagName).toBe('FIGCAPTION');
+    expect(screen.getByText('A note from my workbench').tagName).toBe('P');
+    expect(
+      screen
+        .getByText('A component is only reusable if it still works with the content you didn’t plan for.')
+        .closest('blockquote'),
+    ).not.toBeNull();
+    expect(screen.getByText('index.html · HTML').textContent).toBe('index.html · HTML');
+  });
+
+  it('should copy a code block', async () => {
+    // Given
+    const writeText = vi.fn<(source: string) => Promise<void>>().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    render(<PostArticle post={post} />);
+
+    // When
+    fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+
+    // Then
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Copied' }).textContent).toBe('Copied'));
+    expect(writeText).toHaveBeenCalledWith('<main>Notes</main>');
+  });
+
+  it('should link back to the category and show a related post', () => {
+    // Given
+    render(<PostArticle post={post} />);
+
+    // Then
+    expect(screen.getByRole('link', { name: 'Web Development' }).getAttribute('href')).toBe('/blog/web-development');
+    expect(screen.getByRole('link', { name: 'Back to Web Development' }).getAttribute('href')).toBe(
+      '/blog/web-development',
+    );
+    expect(screen.getByRole('heading', { name: 'Keep exploring' }).tagName).toBe('H2');
+    expect(screen.getByRole('heading', { name: 'Related post' }).textContent).toBe('Related post');
+  });
+});

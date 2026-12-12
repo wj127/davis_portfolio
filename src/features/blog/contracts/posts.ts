@@ -47,11 +47,20 @@ const portableTextBlockSchema = z.object({
   level: z.number().int().positive().optional(),
   listItem: z.enum(['bullet', 'number']).optional(),
   markDefs: z.array(portableTextLinkSchema).optional(),
-  style: z.enum(['normal', 'h1', 'h2', 'h3', 'h4', 'blockquote']),
+  // Studio's default block styles. The page title is a separate field, not this h1.
+  style: z.enum(['normal', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote']),
 });
 
 const portableTextImageSchema = sanityImageSchema.extend({
   _key: z.string().min(1),
+  caption: z.string().optional(),
+});
+
+const postQuoteSchema = z.object({
+  _key: z.string().min(1),
+  _type: z.literal('quote'),
+  text: z.string().min(1, { message: 'Quote text is required' }),
+  attribution: z.string().optional(),
 });
 
 const portableTextCodeSchema = z.object({
@@ -64,7 +73,14 @@ const portableTextCodeSchema = z.object({
 });
 
 const postBodySchema = z
-  .array(z.discriminatedUnion('_type', [portableTextBlockSchema, portableTextImageSchema, portableTextCodeSchema]))
+  .array(
+    z.discriminatedUnion('_type', [
+      portableTextBlockSchema,
+      portableTextImageSchema,
+      portableTextCodeSchema,
+      postQuoteSchema,
+    ]),
+  )
   .min(1, { message: 'Post body is required' });
 
 const postAudioSchema = z.object({

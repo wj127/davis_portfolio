@@ -17,10 +17,7 @@ type CategoryPostsResult = {
 const isMissingCursorValue = (cursorValue: string | number | null | undefined) =>
   cursorValue === undefined || cursorValue === null || cursorValue === '';
 
-export const getCategoryPosts = async (
-  categoryId: string,
-  cursor?: CategoryPostPaginationParams['cursor'],
-): Promise<CategoryPostsPage> => {
+export const getCategoryPosts = async (categoryId: string, cursor?: CategoryPostPaginationParams['cursor']) => {
   cacheLife({
     stale: toSeconds({ minutes: 25 }),
     revalidate: toSeconds({ hours: 1 }),
@@ -37,7 +34,7 @@ export const getCategoryPosts = async (
     lastId: cursor?.lastId ?? null,
   });
 
-  const nextCursor: { lastPublishedAt: string | null; lastId: string | null } = { lastPublishedAt: null, lastId: null };
+  const nextCursor: CategoryPostsPage['nextCursor'] = { lastPublishedAt: null, lastId: null };
   const hasMore = categoryPosts.posts?.length === 7;
   if (hasMore) {
     nextCursor.lastPublishedAt = categoryPosts.posts[categoryPosts.posts.length - 2].publishedAt;

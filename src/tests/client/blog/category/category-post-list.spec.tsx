@@ -7,7 +7,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@/tests/client
 let margin: string | undefined;
 let intersect: (() => void) | undefined;
 const categoryId = 'web';
-function makePage(start: number, count: number, total: number): CategoryPostsPage {
+function makePage(start: number, count: number, total: number) {
   const posts = Array.from({ length: count }, (_, index) => {
     const number = start + index;
     return {
@@ -26,7 +26,7 @@ function makePage(start: number, count: number, total: number): CategoryPostsPag
     total,
     hasMore: start + count <= total,
     nextCursor: { lastId: last?._id ?? null, lastPublishedAt: last?.publishedAt ?? null },
-  };
+  } satisfies CategoryPostsPage;
 }
 const first = makePage(1, 6, 20);
 const second = makePage(7, 6, 20);

@@ -1,0 +1,147 @@
+@import 'src/styles/varibales';
+
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: $blog-surface;
+
+  audio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+  }
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    padding: 24px;
+  }
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: $blog-text-strong;
+  }
+}
+
+.playback {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.play {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: $blog-accent;
+  color: $blog-page;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $blog-text-strong;
+    outline-offset: 3px;
+  }
+}
+
+.progress {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.timeline {
+  --progress: 0%;
+
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $blog-accent;
+    outline-offset: 3px;
+  }
+
+  &::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(to right, $blog-accent var(--progress), $blog-stroke var(--progress));
+  }
+
+  &::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    appearance: none;
+    border: 0;
+    border-radius: 50%;
+    background: $blog-accent;
+  }
+
+  &::-moz-range-track {
+    height: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(to right, $blog-accent var(--progress), $blog-stroke var(--progress));
+  }
+
+  &::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: $blog-accent;
+  }
+}
+
+.times,
+.narration {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: $blog-text-muted;
+}
+
+.rate {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid $blog-stroke;
+  border-radius: 8px;
+  background: $blog-surface;
+  color: $blog-text-strong;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $blog-accent;
+    outline-offset: 3px;
+  }
+}

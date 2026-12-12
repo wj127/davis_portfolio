@@ -319,6 +319,21 @@
       "readingTime": "{minutes} min de lectura",
       "aboutMe": "Conóceme"
     },
+    "postPage": {
+      "listen": "Escucha este artículo",
+      "narratedBy": "Narrado por MRDAVIS",
+      "play": "Reproducir audio",
+      "pause": "Pausar audio",
+      "timeline": "Línea de tiempo del audio",
+      "playbackRate": "Velocidad de reproducción {rate}",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "youtubeCaption": "Vídeo de YouTube · Subtítulos disponibles",
+      "watchOnYouTube": "Ver en YouTube",
+      "relatedTitle": "Sigue explorando",
+      "relatedDescription": "Más de {category}.",
+      "backToCategory": "Volver a {category}"
+    },
     "footer": {
       "copyright": "© {year} MRDAVIS · Hecho con curiosidad.",
       "gitHub": "GitHub",

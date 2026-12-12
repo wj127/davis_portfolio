@@ -1,0 +1,64 @@
+@import 'src/styles/varibales';
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+  background: $blog-page;
+  color: $blog-text-strong;
+
+  ::selection {
+    background: rgba(113, 226, 244, 0.32);
+    color: $blog-text-strong;
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 108px 20px 72px;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    box-sizing: content-box;
+    padding: 148px 32px 72px;
+  }
+}
+
+.article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  > :not(.glass) {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    gap: 40px;
+  }
+}
+
+.glass {
+  position: absolute;
+  z-index: 0;
+  inset: -16px -20px;
+  border: 1px solid rgba(166, 219, 250, 0.23);
+  border-radius: 24px;
+  background: rgba(6, 19, 37, 0.27);
+  pointer-events: none;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    inset: -28px -32px;
+  }
+}
