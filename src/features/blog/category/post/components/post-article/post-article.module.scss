@@ -33,6 +33,14 @@
   }
 }
 
+.back {
+  margin-bottom: 16px;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    margin-bottom: 28px;
+  }
+}
+
 .article {
   position: relative;
   display: flex;

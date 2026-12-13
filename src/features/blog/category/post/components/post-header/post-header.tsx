@@ -16,7 +16,6 @@ export const PostHeader = ({ post }: PostHeaderProps) => {
 
   return (
     <header className={styles.header}>
-      <p className={styles.category}>{post.primaryCategory.title}</p>
       <h1 className={styles.title}>{post.title}</h1>
       <p className={styles.meta}>
         MRDAVIS · {publishedAt} ·{' '}

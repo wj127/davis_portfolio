@@ -74,7 +74,11 @@ describe('post article', () => {
     render(<PostArticle post={post} />);
 
     // Then
-    expect(screen.getByRole('link', { name: 'Web Development' }).getAttribute('href')).toBe('/blog/web-development');
+    const backLink = screen.getByRole('link', { name: 'Web Development' });
+    const title = screen.getByRole('heading', { level: 1, name: post.title });
+    expect(backLink.closest('article')).toBeNull();
+    expect(follows(backLink, title)).toBe(true);
+    expect(backLink.getAttribute('href')).toBe('/blog/web-development');
     expect(screen.getByRole('link', { name: 'Back to Web Development' }).getAttribute('href')).toBe(
       '/blog/web-development',
     );

@@ -21,9 +21,11 @@ export const PostArticle = ({ post, codeFontClassName }: PostArticleProps) => {
     <div className={`${styles.page} ${codeFontClassName ?? ''}`}>
       <LagoonGlassBackground />
       <div className={styles.content}>
+        <div className={styles.back}>
+          <PostBackLink categorySlug={categorySlug} categoryTitle={categoryTitle} variant='category' />
+        </div>
         <article className={styles.article}>
           <div className={styles.glass} aria-hidden='true' />
-          <PostBackLink categorySlug={categorySlug} categoryTitle={categoryTitle} variant='category' />
           <PostHeader post={post} />
           {post.audioUrl && <PostAudioPlayer src={post.audioUrl} />}
           {post.youtubeUrl && <PostYouTube youtubeUrl={post.youtubeUrl} title={post.title} />}

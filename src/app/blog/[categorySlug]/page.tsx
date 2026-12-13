@@ -4,11 +4,11 @@ import { getCategories } from '@/features/blog/blog.data';
 import { notFound } from 'next/navigation';
 import { CategoryPage } from '@/features/blog/category/components/category-page/category-page';
 
-type CategoryRouteProps = PageProps<'/blog/[blog-slug]'>;
+type CategoryRouteProps = PageProps<'/blog/[categorySlug]'>;
 
 async function getRouteCategory(params: CategoryRouteProps['params']) {
-  const [categories, { 'blog-slug': slug }] = await Promise.all([getCategories(), params]);
-  return categories.find((category) => category.slug === slug) ?? notFound();
+  const [categories, { categorySlug }] = await Promise.all([getCategories(), params]);
+  return categories.find((category) => category.slug === categorySlug) ?? notFound();
 }
 
 export async function generateMetadata({ params }: CategoryRouteProps) {
