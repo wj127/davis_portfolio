@@ -1,7 +1,7 @@
 ---
 version: 1
 slug: 'src-app-blog-blog-slug-page-tsx'
-primary_target: 'src/app/blog/[blog-slug]/page.tsx'
+primary_target: 'src/app/blog/[categorySlug]/page.tsx'
 related_targets: []
 ---
 
