@@ -321,10 +321,12 @@
     },
     "postPage": {
       "listen": "Listen to this article",
-      "narratedBy": "Narrated by MRDAVIS",
+      "narratedBy": "Narrated by a cloned voice of Davis",
       "play": "Play audio",
       "pause": "Pause audio",
       "timeline": "Audio timeline",
+      "timelineValue": "{current} of {total}",
+      "loadingAudio": "Loading audio",
       "playbackRate": "Playback speed {rate}",
       "copy": "Copy",
       "copied": "Copied",

@@ -321,10 +321,12 @@
     },
     "postPage": {
       "listen": "Escucha este artículo",
-      "narratedBy": "Narrado por MRDAVIS",
+      "narratedBy": "Narrado por una voz clonada de Davis",
       "play": "Reproducir audio",
       "pause": "Pausar audio",
       "timeline": "Línea de tiempo del audio",
+      "timelineValue": "{current} de {total}",
+      "loadingAudio": "Cargando audio",
       "playbackRate": "Velocidad de reproducción {rate}",
       "copy": "Copiar",
       "copied": "Copiado",
