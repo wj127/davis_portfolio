@@ -3,6 +3,14 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@/tests/client/test
 import { PostArticle } from '@/features/blog/category/post/components/post-article/post-article';
 import { post } from '@/tests/client/blog/category/helpers';
 
+vi.mock('next/font/google', () => ({
+  Bruno_Ace: () => ({ className: 'bruno-ace' }),
+}));
+
+vi.mock('@/features/blog/category/post/components/post-audio-player/post-audio-waveform-peaks', () => ({
+  PostAudioWaveformPeaks: () => null,
+}));
+
 const follows = (before: HTMLElement, after: HTMLElement) =>
   Boolean(before.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING);
 
@@ -44,7 +52,14 @@ describe('post article', () => {
     expect(screen.getByText('Use a link for navigation.').closest('li')?.textContent).toContain(
       'Use a link for navigation.',
     );
-    expect(screen.getByRole('img', { name: 'Workbench photo' }).getAttribute('alt')).toBe('Workbench photo');
+    const workbench = screen.getByRole('img', { name: 'Workbench photo' });
+    expect(workbench.getAttribute('alt')).toBe('Workbench photo');
+    expect(workbench.getAttribute('width')).toBe('1600');
+    expect(workbench.getAttribute('height')).toBe('900');
+    expect(workbench.getAttribute('srcset')).toContain('640w');
+    expect(workbench.getAttribute('srcset')).toContain('1600w');
+    expect(workbench.getAttribute('sizes')).toBe('(min-width: 768px) 1120px, calc(100vw - 40px)');
+    expect(document.querySelector('.highlighted')).not.toBeNull();
     expect(screen.getByText('The workbench.').tagName).toBe('FIGCAPTION');
     expect(screen.getByText('A note from my workbench').tagName).toBe('P');
     expect(

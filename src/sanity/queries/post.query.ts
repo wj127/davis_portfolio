@@ -41,7 +41,13 @@ export const POST_BY_SLUG_QUERY = defineQuery(`
       _type == "image" => {
         alt,
         caption,
-        "url": asset->url
+        hotspot,
+        crop,
+        asset,
+        "dimensions": asset->metadata.dimensions {
+          width,
+          height
+        }
       },
       _type == "code" => {
         code,

@@ -1,5 +1,8 @@
+import { Suspense } from 'react';
 import { LagoonGlassBackground } from '@/features/blog/components/lagoon-glass-background/lagoon-glass-background';
 import { PostAudioPlayer } from '@/features/blog/category/post/components/post-audio-player/post-audio-player';
+import { PostAudioWaveformBars } from '@/features/blog/category/post/components/post-audio-player/post-audio-waveform-bars';
+import { PostAudioWaveformPeaks } from '@/features/blog/category/post/components/post-audio-player/post-audio-waveform-peaks';
 import { PostBackLink } from '@/features/blog/category/post/components/post-back-link/post-back-link';
 import { PostBody } from '@/features/blog/category/post/components/post-body/post-body';
 import { PostHeader } from '@/features/blog/category/post/components/post-header/post-header';
@@ -27,7 +30,13 @@ export const PostArticle = ({ post, codeFontClassName }: PostArticleProps) => {
         <article className={styles.article}>
           <div className={styles.glass} aria-hidden='true' />
           <PostHeader post={post} />
-          {post.audioUrl && <PostAudioPlayer src={post.audioUrl} />}
+          {post.audioUrl && (
+            <PostAudioPlayer src={post.audioUrl}>
+              <Suspense fallback={<PostAudioWaveformBars variant='skeleton' />}>
+                <PostAudioWaveformPeaks src={post.audioUrl} />
+              </Suspense>
+            </PostAudioPlayer>
+          )}
           {post.youtubeUrl && <PostYouTube youtubeUrl={post.youtubeUrl} title={post.title} />}
           <PostBody body={post.body} />
         </article>

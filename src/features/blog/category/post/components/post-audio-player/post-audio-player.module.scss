@@ -70,50 +70,93 @@
   min-width: 0;
 }
 
-.timeline {
+.waveform {
   --progress: 0%;
 
+  position: relative;
   width: 100%;
   height: 16px;
-  margin: 0;
-  appearance: none;
-  background: transparent;
+  border-radius: 4px;
   cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  container-type: inline-size;
 
   &:focus-visible {
     outline: 2px solid $blog-accent;
     outline-offset: 3px;
   }
+}
 
-  &::-webkit-slider-runnable-track {
-    height: 4px;
-    border-radius: 999px;
-    background: linear-gradient(to right, $blog-accent var(--progress), $blog-stroke var(--progress));
+.bars,
+.fullBars,
+.compactBars,
+.barLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.compactBars {
+  display: none;
+}
+
+// Every bar needs about 3px (a 2px bar and a 1px gap), so this is waveformBarCount × 3px.
+@container (width < 288px) {
+  .fullBars {
+    display: none;
   }
 
-  &::-webkit-slider-thumb {
-    width: 14px;
-    height: 14px;
-    margin-top: -5px;
-    appearance: none;
-    border: 0;
-    border-radius: 50%;
+  .compactBars {
+    display: block;
+  }
+}
+
+.barLayer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bar {
+  flex: 0 0 clamp(2px, calc(100% / var(--bar-count) * 0.6), 4px);
+  border-radius: 999px;
+  background: $blog-stroke;
+}
+
+.playedBars {
+  clip-path: inset(0 calc(100% - var(--progress)) 0 0);
+
+  .bar {
     background: $blog-accent;
   }
+}
 
-  &::-moz-range-track {
-    height: 4px;
-    border: 0;
-    border-radius: 999px;
-    background: linear-gradient(to right, $blog-accent var(--progress), $blog-stroke var(--progress));
+.skeletonBars .bar,
+.timeSkeleton {
+  animation: audio-skeleton-pulse 1.4s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.timeSkeleton {
+  width: 28px;
+  height: 8px;
+  margin-block: calc((1.6em - 8px) / 2);
+  border-radius: 4px;
+  background: $blog-stroke;
+}
+
+@keyframes audio-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
   }
 
-  &::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
-    border: 0;
-    border-radius: 50%;
-    background: $blog-accent;
+  50% {
+    opacity: 1;
   }
 }
 

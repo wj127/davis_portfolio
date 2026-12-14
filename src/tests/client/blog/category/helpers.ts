@@ -73,9 +73,13 @@ export const post = {
     {
       _key: 'image',
       _type: 'image',
-      url: 'https://cdn.sanity.io/images/workbench.jpg',
       alt: 'Workbench photo',
       caption: 'The workbench.',
+      width: 1600,
+      height: 900,
+      src: 'https://cdn.sanity.io/images/some-project/production/workbench-1600x900.jpg?w=1600&auto=format&q=75',
+      srcSet:
+        'https://cdn.sanity.io/images/some-project/production/workbench-1600x900.jpg?w=640&auto=format&q=75 640w, https://cdn.sanity.io/images/some-project/production/workbench-1600x900.jpg?w=960&auto=format&q=75 960w, https://cdn.sanity.io/images/some-project/production/workbench-1600x900.jpg?w=1600&auto=format&q=75 1600w',
     },
     {
       _key: 'pull-quote',
@@ -88,6 +92,9 @@ export const post = {
       _type: 'code',
       filename: 'index.html',
       language: 'html',
+      highlightedLines: [1],
+      highlightedHtml:
+        '<span class="line highlighted"><span style="color:var(--post-code-token-keyword)">&lt;main&gt;Notes&lt;/main&gt;</span></span>',
       code: '<main>Notes</main>',
     },
   ],

@@ -1,12 +1,16 @@
 import { Fragment, type ReactNode } from 'react';
-import Image from 'next/image';
 import { PostCodeBlock } from '@/features/blog/category/post/components/post-code-block/post-code-block';
 import type {
   PostBodyGroup,
   PostBodyProps,
   PostInlineTextProps,
 } from '@/features/blog/category/post/components/post-body/post-body.types';
-import type { BlogPostBlock, PostMarkDefinition, PostTextBlock } from '@/features/blog/category/post/post.types';
+import type {
+  BlogPostBlock,
+  PostImageBlock,
+  PostMarkDefinition,
+  PostTextBlock,
+} from '@/features/blog/category/post/post.types';
 import styles from '@/features/blog/category/post/components/post-body/post-body.module.scss';
 
 // The post title is the only h1. A body block styled h1 stays one level under it.
@@ -121,6 +125,29 @@ const renderTextBlock = (block: PostTextBlock) => {
   );
 };
 
+const postBodyImageSizes = '(min-width: 768px) 1120px, calc(100vw - 40px)';
+
+function renderImage(image: PostImageBlock) {
+  return (
+    <figure key={image._key} className={styles.figure}>
+      {/* next/image does not accept a srcSet, and these addresses already come from Sanity. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={image.src}
+        srcSet={image.srcSet}
+        sizes={postBodyImageSizes}
+        width={image.width}
+        height={image.height}
+        alt={image.alt ?? ''}
+        loading='lazy'
+        decoding='async'
+        className={styles.image}
+      />
+      {image.caption ? <figcaption className={styles.caption}>{image.caption}</figcaption> : null}
+    </figure>
+  );
+}
+
 export const PostBody = ({ body }: PostBodyProps) => {
   return (
     <div className={styles.body}>
@@ -128,22 +155,7 @@ export const PostBody = ({ body }: PostBodyProps) => {
         if (group.kind === 'text') return renderTextBlock(group.block);
         if (group.kind === 'code') return <PostCodeBlock key={group.code._key} codeBlock={group.code} />;
         if (group.kind === 'quote') return renderQuote(group.quote._key, group.quote.text, group.quote.attribution);
-        if (group.kind === 'image') {
-          if (!group.image.url) return null;
-          return (
-            <figure key={group.image._key} className={styles.figure}>
-              <Image
-                src={group.image.url}
-                alt={group.image.alt ?? ''}
-                width={1120}
-                height={630}
-                unoptimized
-                className={styles.image}
-              />
-              {group.image.caption && <figcaption className={styles.caption}>{group.image.caption}</figcaption>}
-            </figure>
-          );
-        }
+        if (group.kind === 'image') return renderImage(group.image);
 
         const ListTag = group.listItem === 'number' ? 'ol' : 'ul';
         return (

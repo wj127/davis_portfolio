@@ -3,7 +3,7 @@ import { inMemoryClient } from '@/tests/server/blog/helpers';
 import { POST_BY_SLUG_QUERY } from '@/sanity/queries/post.query';
 import { getPost } from '@/features/blog/category/post/post.data';
 import { PostSchema } from '@/features/blog/contracts/posts';
-import type { BlogPost } from '@/features/blog/category/post/post.types';
+import type { BlogPostQuery } from '@/features/blog/category/post/post.schema';
 
 vi.mock('@/sanity/client', () => ({
   client: inMemoryClient,
@@ -14,7 +14,7 @@ vi.mock('@/sanity/client', () => ({
 
 vi.mock('next/cache');
 
-const blogPost: BlogPost = {
+const blogPost: BlogPostQuery = {
   _id: 'post-1',
   title: 'The quiet power of semantic HTML',
   slug: 'semantic-html',
@@ -40,7 +40,18 @@ const blogPost: BlogPost = {
       _type: 'image',
       alt: 'Workbench photo',
       caption: 'The workbench.',
-      url: 'https://cdn.sanity.io/images/workbench.jpg',
+      asset: { _type: 'reference', _ref: 'image-workbench-1600x900-jpg' },
+      crop: { top: 0, bottom: 0, left: 0.1, right: 0.1 },
+      hotspot: { x: 0.5, y: 0.4, height: 0.25, width: 0.3 },
+      dimensions: { width: 1600, height: 900 },
+    },
+    {
+      _key: 'code',
+      _type: 'code',
+      filename: 'index.html',
+      language: 'html',
+      highlightedLines: [2],
+      code: '<main>\n  <h1>Notes</h1>\n</main>',
     },
     {
       _key: 'quote',
@@ -77,7 +88,28 @@ describe('getPost', () => {
     const result = await getPost('web-development', 'semantic-html');
 
     // Then
-    expect(result).toEqual(blogPost);
+    expect(result).toMatchObject({
+      _id: blogPost._id,
+      title: blogPost.title,
+      slug: blogPost.slug,
+      audioUrl: blogPost.audioUrl,
+    });
+    const image = result?.body.find((block) => block._type === 'image');
+    expect(image).toMatchObject({
+      alt: 'Workbench photo',
+      caption: 'The workbench.',
+      width: 1280,
+      height: 900,
+    });
+    expect(image && 'src' in image ? image.src : '').toContain('auto=format');
+    expect(image && 'src' in image ? image.src : '').toContain('q=75');
+    expect(image && 'src' in image ? image.src : '').toContain('rect=');
+    expect(image && 'srcSet' in image ? image.srcSet : '').toContain('640w');
+    expect(image && 'srcSet' in image ? image.srcSet : '').toContain('960w');
+    expect(image && 'srcSet' in image ? image.srcSet : '').toContain('1280w');
+    const code = result?.body.find((block) => block._type === 'code');
+    expect(code && 'highlightedHtml' in code ? code.highlightedHtml : '').toContain('highlighted');
+    expect(code && 'highlightedHtml' in code ? code.highlightedHtml : '').toContain('var(--post-code-');
   });
 
   it('should return null when Sanity has no matching post', async () => {

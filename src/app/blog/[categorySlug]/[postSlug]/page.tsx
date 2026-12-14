@@ -3,8 +3,7 @@ export const instant = false;
 import { JetBrains_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { PostArticle } from '@/features/blog/category/post/components/post-article/post-article';
-// import { getPost } from '@/features/blog/category/post/post.data';
-import { getPost } from '@/features/blog/category/post/post.fake';
+import { getPost } from '@/features/blog/category/post/post.data';
 
 const postCodeFont = JetBrains_Mono({
   subsets: ['latin'],

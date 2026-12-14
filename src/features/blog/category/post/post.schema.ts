@@ -23,21 +23,63 @@ const postTextBlockSchema = z.object({
   style: z.enum(['normal', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote']).optional(),
 });
 
+const postImageCropSchema = z.object({
+  bottom: z.number(),
+  left: z.number(),
+  right: z.number(),
+  top: z.number(),
+});
+
+const postImageHotspotSchema = z.object({
+  height: z.number(),
+  width: z.number(),
+  x: z.number(),
+  y: z.number(),
+});
+
+const postImageDimensionsSchema = z.object({
+  height: z.number().positive(),
+  width: z.number().positive(),
+});
+
+const postImageQuerySchema = z.object({
+  _key: z.string(),
+  _type: z.literal('image'),
+  alt: z.string().nullish(),
+  caption: z.string().nullish(),
+  asset: z
+    .object({
+      _ref: z.string(),
+      _type: z.literal('reference').optional(),
+    })
+    .nullish(),
+  crop: postImageCropSchema.nullish(),
+  dimensions: postImageDimensionsSchema.nullish(),
+  hotspot: postImageHotspotSchema.nullish(),
+});
+
 const postImageBlockSchema = z.object({
   _key: z.string(),
   _type: z.literal('image'),
   alt: z.string().nullish(),
   caption: z.string().nullish(),
-  url: z.string().nullish(),
+  height: z.number().int().positive(),
+  src: z.string(),
+  srcSet: z.string(),
+  width: z.number().int().positive(),
 });
 
-const postCodeBlockSchema = z.object({
+const postCodeSourceSchema = z.object({
   _key: z.string(),
   _type: z.literal('code'),
   code: z.string().nullish(),
   filename: z.string().nullish(),
-  language: z.string().nullish(),
   highlightedLines: z.array(z.number().int()).nullish(),
+  language: z.string().nullish(),
+});
+
+const postCodeBlockSchema = postCodeSourceSchema.extend({
+  highlightedHtml: z.string(),
 });
 
 const postQuoteBlockSchema = z.object({
@@ -46,6 +88,13 @@ const postQuoteBlockSchema = z.object({
   text: z.string(),
   attribution: z.string().nullish(),
 });
+
+const blogPostQueryBlockSchema = z.discriminatedUnion('_type', [
+  postTextBlockSchema,
+  postImageQuerySchema,
+  postCodeSourceSchema,
+  postQuoteBlockSchema,
+]);
 
 const blogPostBlockSchema = z.discriminatedUnion('_type', [
   postTextBlockSchema,
@@ -74,7 +123,7 @@ const relatedPostSchema = z.object({
   hasVideo: z.boolean(),
 });
 
-export const BlogPostSchema = z.object({
+const blogPostFields = {
   _id: z.string(),
   title: z.string(),
   slug: z.string(),
@@ -88,12 +137,24 @@ export const BlogPostSchema = z.object({
   }),
   audioUrl: z.string().nullish(),
   youtubeUrl: z.string().nullish(),
-  body: z.array(blogPostBlockSchema),
   relatedPosts: z.array(relatedPostSchema),
+};
+
+export const BlogPostQuerySchema = z.object({
+  ...blogPostFields,
+  body: z.array(blogPostQueryBlockSchema),
 });
 
+export const BlogPostSchema = z.object({
+  ...blogPostFields,
+  body: z.array(blogPostBlockSchema),
+});
+
+export type BlogPostQuery = z.infer<typeof BlogPostQuerySchema>;
 export type BlogPost = z.infer<typeof BlogPostSchema>;
 export type BlogPostBlock = z.infer<typeof blogPostBlockSchema>;
+export type PostImageQuery = z.infer<typeof postImageQuerySchema>;
+export type PostCodeSource = z.infer<typeof postCodeSourceSchema>;
 export type PostTextBlock = z.infer<typeof postTextBlockSchema>;
 export type PostImageBlock = z.infer<typeof postImageBlockSchema>;
 export type PostCodeBlock = z.infer<typeof postCodeBlockSchema>;

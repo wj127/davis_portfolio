@@ -1,19 +1,19 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { type ReactNode, type SyntheticEvent, useCallback, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { CategoryIcon } from '@/features/blog/category/components/category-icon/category-icon';
 import { categoryIconSources } from '@/features/blog/category/category.icons';
-import type {
-  PlaybackRate,
-  TimelineStyle,
-} from '@/features/blog/category/post/components/post-audio-player/post-audio-player.types';
+import { PostAudioWaveform } from '@/features/blog/category/post/components/post-audio-player/post-audio-waveform';
+import type { PlaybackRate } from '@/features/blog/category/post/components/post-audio-player/post-audio-player.types';
 import styles from '@/features/blog/category/post/components/post-audio-player/post-audio-player.module.scss';
 
 const playbackRates: PlaybackRate[] = [1, 1.5, 2];
 
 type PostAudioPlayerProps = {
   src: string;
+  // The waveform bars, rendered on the server and streamed in.
+  children: ReactNode;
 };
 
 const formatAudioTime = (timeInSeconds: number) => {
@@ -26,27 +26,45 @@ const formatAudioTime = (timeInSeconds: number) => {
 
 const formatPlaybackRate = (playbackRate: PlaybackRate) => `${playbackRate}×`;
 
-export const PostAudioPlayer = ({ src }: PostAudioPlayerProps) => {
+const readDuration = (audio: HTMLAudioElement) =>
+  Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+
+export const PostAudioPlayer = ({ src, children }: PostAudioPlayerProps) => {
   const postAudioPlayerTranslations = useTranslations('Blog');
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [playbackRate, setPlaybackRate] = useState<PlaybackRate>(1);
+  const canSeek = duration > 0;
 
-  const progress = duration > 0 ? Math.min((currentTime / duration) * 100, 100) : 0;
-  const timelineStyle: TimelineStyle = { '--progress': `${progress}%` };
+  // The browser can load the metadata before React hydrates, so its `durationchange` is never heard.
+  const attachAudio = useCallback((audio: HTMLAudioElement | null) => {
+    audioRef.current = audio;
+    if (!audio) return;
+    setDuration(readDuration(audio));
+    setCurrentTime(audio.currentTime);
+    setIsPlaying(!audio.paused);
+  }, []);
+
+  const syncDuration = (event: SyntheticEvent<HTMLAudioElement>) => setDuration(readDuration(event.currentTarget));
+
+  const finishPlayback = (event: SyntheticEvent<HTMLAudioElement>) => {
+    const audio = event.currentTarget;
+    const endTime = readDuration(audio) || audio.currentTime;
+    setDuration(endTime);
+    setCurrentTime(endTime);
+    setIsPlaying(false);
+  };
 
   const togglePlayback = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (isPlaying) {
+    if (!audio.paused) {
       audio.pause();
-      setIsPlaying(false);
       return;
     }
-    void audio.play();
-    setIsPlaying(true);
+    audio.play().catch(() => setIsPlaying(false));
   };
 
   const cyclePlaybackRate = () => {
@@ -60,7 +78,7 @@ export const PostAudioPlayer = ({ src }: PostAudioPlayerProps) => {
 
   const seekTo = (nextTime: number) => {
     const audio = audioRef.current;
-    if (!audio || !Number.isFinite(duration) || duration <= 0) return;
+    if (!audio || !canSeek) return;
     const clampedTime = Math.min(Math.max(nextTime, 0), duration);
     audio.currentTime = clampedTime;
     setCurrentTime(clampedTime);
@@ -69,14 +87,18 @@ export const PostAudioPlayer = ({ src }: PostAudioPlayerProps) => {
   return (
     <section className={styles.player} aria-label={postAudioPlayerTranslations('postPage.listen')}>
       <audio
-        ref={audioRef}
+        ref={attachAudio}
         src={src}
         preload='metadata'
-        onDurationChange={(event) => setDuration(event.currentTarget.duration)}
+        onLoadedMetadata={syncDuration}
+        onDurationChange={syncDuration}
         onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
-        onEnded={() => setIsPlaying(false)}
+        onEnded={finishPlayback}
         onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
+        onPause={(event) => {
+          setIsPlaying(false);
+          setCurrentTime(event.currentTarget.currentTime);
+        }}
       />
       <div className={styles.heading}>
         <CategoryIcon src={categoryIconSources.headphones} size={18} />
@@ -100,20 +122,36 @@ export const PostAudioPlayer = ({ src }: PostAudioPlayerProps) => {
           )}
         </button>
         <div className={styles.progress}>
-          <input
-            className={styles.timeline}
-            style={timelineStyle}
-            type='range'
-            min={0}
-            max={duration || 0}
-            step={0.1}
-            value={Math.min(currentTime, duration || 0)}
-            aria-label={postAudioPlayerTranslations('postPage.timeline')}
-            onChange={(event) => seekTo(Number(event.currentTarget.value))}
-          />
-          <p className={styles.times}>
-            <span>{formatAudioTime(currentTime)}</span>
-            <span>{formatAudioTime(duration)}</span>
+          <PostAudioWaveform
+            audioRef={audioRef}
+            currentTime={currentTime}
+            duration={duration}
+            isPlaying={isPlaying}
+            valueText={
+              canSeek
+                ? postAudioPlayerTranslations('postPage.timelineValue', {
+                    current: formatAudioTime(currentTime),
+                    total: formatAudioTime(duration),
+                  })
+                : postAudioPlayerTranslations('postPage.loadingAudio')
+            }
+            onSeek={seekTo}
+            onTogglePlayback={togglePlayback}
+          >
+            {children}
+          </PostAudioWaveform>
+          <p className={styles.times} aria-hidden={!canSeek}>
+            {canSeek ? (
+              <>
+                <span>{formatAudioTime(currentTime)}</span>
+                <span>{formatAudioTime(duration)}</span>
+              </>
+            ) : (
+              <>
+                <span className={styles.timeSkeleton} />
+                <span className={styles.timeSkeleton} />
+              </>
+            )}
           </p>
         </div>
         <button
@@ -125,7 +163,7 @@ export const PostAudioPlayer = ({ src }: PostAudioPlayerProps) => {
           {formatPlaybackRate(playbackRate)}
         </button>
       </div>
-      <p className={styles.narration}>{postAudioPlayerTranslations('postPage.narratedBy')}</p>
+      <p className={styles.narration}>{postAudioPlayerTranslations('postPage.narratedBy')} ✨</p>
     </section>
   );
 };
