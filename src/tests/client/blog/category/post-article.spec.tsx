@@ -70,6 +70,41 @@ describe('post article', () => {
     expect(screen.getByText('index.html · HTML').textContent).toBe('index.html · HTML');
   });
 
+  it('should render a normal paragraph when list fields are null', () => {
+    // Given
+    const paragraphText = 'A paragraph with empty list fields.';
+    render(
+      <PostArticle
+        post={{
+          ...post,
+          body: [
+            {
+              _key: 'null-list',
+              _type: 'block',
+              style: 'normal',
+              listItem: null,
+              level: null,
+              markDefs: [{ _key: 'link', _type: 'link', href: null }],
+              children: [
+                { _key: 'null-span', _type: 'span', text: paragraphText, marks: null },
+                { _key: 'link-span', _type: 'span', text: 'missing address', marks: ['link'] },
+              ],
+            },
+            ...post.body,
+          ],
+        }}
+      />,
+    );
+
+    // Then
+    const paragraph = screen.getByText((content, element) => {
+      const isParagraph = element?.tagName === 'P';
+      return isParagraph && content.includes(paragraphText) && content.includes('missing address');
+    });
+    expect(paragraph.closest('li')).toBeNull();
+    expect(paragraph.querySelector('a')).toBeNull();
+  });
+
   it('should copy a code block', async () => {
     // Given
     const writeText = vi.fn<(source: string) => Promise<void>>().mockResolvedValue(undefined);

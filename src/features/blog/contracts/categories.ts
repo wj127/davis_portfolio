@@ -4,16 +4,16 @@ export const CategorySchema = z.object({
   _id: z.string(),
   title: z.string().min(1, { message: 'Category title is required' }),
   slug: z.string().min(1, { message: 'Category slug is required' }),
-  description: z.string().optional(),
+  description: z.string().nullish(),
   image: z
     .object({
       _type: z.literal('image'),
-      alt: z.string().optional(),
+      alt: z.string().nullish(),
       asset: z.object({
         _type: z.literal('reference'),
         _ref: z.string(),
       }),
-      caption: z.string().optional(),
+      caption: z.string().nullish(),
       crop: z
         .object({
           bottom: z.number(),
@@ -21,7 +21,7 @@ export const CategorySchema = z.object({
           right: z.number(),
           top: z.number(),
         })
-        .optional(),
+        .nullish(),
       hotspot: z
         .object({
           width: z.number(),
@@ -29,9 +29,9 @@ export const CategorySchema = z.object({
           x: z.number(),
           y: z.number(),
         })
-        .optional(),
+        .nullish(),
     })
-    .optional(),
+    .nullish(),
   postCount: z.number().min(0, { message: 'Category post count must be greater than or equal to 0' }),
 });
 

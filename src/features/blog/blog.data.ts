@@ -18,13 +18,28 @@ export const getCategories = async () => {
   const categories = await client.fetch<Category[]>(CATEGORIES_QUERY);
   return CategorySchema.array()
     .parse(categories)
-    .map(({ image, ...category }) => ({
-      ...category,
-      image: image && {
-        url: urlForImage(image).width(720).height(320).fit('crop').auto('format').url(),
-        alt: image.alt,
-      },
-    })) satisfies BlogCategory[];
+    .map((category) => {
+      const { image, ...categoryWithoutImage } = category;
+      if (!image) return { ...categoryWithoutImage, image: undefined };
+
+      return {
+        ...categoryWithoutImage,
+        image: {
+          url: urlForImage({
+            _type: image._type,
+            asset: image.asset,
+            crop: image.crop ?? undefined,
+            hotspot: image.hotspot ?? undefined,
+          })
+            .width(720)
+            .height(320)
+            .fit('crop')
+            .auto('format')
+            .url(),
+          alt: image.alt ?? undefined,
+        },
+      };
+    }) satisfies BlogCategory[];
 };
 
 export const getLatestPosts = async () => {

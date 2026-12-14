@@ -26,7 +26,7 @@ const bodyHeadingTag = {
 const isBodyHeading = (style: PostTextBlock['style']): style is keyof typeof bodyHeadingTag =>
   style === 'h1' || style === 'h2' || style === 'h3' || style === 'h4' || style === 'h5' || style === 'h6';
 
-const wrapPostMark = (spanContent: ReactNode, mark: string, markDefs: PostMarkDefinition[] | undefined) => {
+const wrapPostMark = (spanContent: ReactNode, mark: string, markDefs: PostMarkDefinition[] | null | undefined) => {
   if (mark === 'strong') return <strong>{spanContent}</strong>;
   if (mark === 'em') return <em>{spanContent}</em>;
   if (mark === 'code') return <code className={styles.inlineCode}>{spanContent}</code>;
@@ -89,7 +89,7 @@ const groupPostBody = (blocks: BlogPostBlock[]) => {
   return groups;
 };
 
-const listIndent = (level?: number) => (level && level > 1 ? { paddingLeft: (level - 1) * 16 } : undefined);
+const listIndent = (level?: number | null) => (level && level > 1 ? { paddingLeft: (level - 1) * 16 } : undefined);
 
 const headingClassName = {
   h1: styles.heading1,

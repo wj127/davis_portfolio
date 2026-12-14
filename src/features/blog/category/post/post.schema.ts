@@ -4,23 +4,23 @@ const postSpanSchema = z.object({
   _key: z.string(),
   _type: z.literal('span'),
   text: z.string(),
-  marks: z.array(z.string()).optional(),
+  marks: z.array(z.string()).nullish(),
 });
 
 const postMarkDefinitionSchema = z.object({
   _key: z.string(),
   _type: z.literal('link'),
-  href: z.string().optional(),
+  href: z.string().nullish(),
 });
 
 const postTextBlockSchema = z.object({
   _key: z.string(),
   _type: z.literal('block'),
   children: z.array(postSpanSchema),
-  level: z.number().int().positive().optional(),
-  listItem: z.enum(['bullet', 'number']).optional(),
-  markDefs: z.array(postMarkDefinitionSchema).optional(),
-  style: z.enum(['normal', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote']).optional(),
+  level: z.number().int().positive().nullish(),
+  listItem: z.enum(['bullet', 'number']).nullish(),
+  markDefs: z.array(postMarkDefinitionSchema).nullish(),
+  style: z.enum(['normal', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote']).nullish(),
 });
 
 const postImageCropSchema = z.object({

@@ -112,6 +112,51 @@ describe('getPost', () => {
     expect(code && 'highlightedHtml' in code ? code.highlightedHtml : '').toContain('var(--post-code-');
   });
 
+  it('should accept a normal paragraph when list fields are null', async () => {
+    // Given
+    inMemoryClient.setData(POST_BY_SLUG_QUERY, {
+      ...blogPost,
+      body: [
+        {
+          _key: 'paragraph',
+          _type: 'block',
+          style: 'normal',
+          listItem: null,
+          level: null,
+          markDefs: [{ _key: 'link', _type: 'link', href: null }],
+          children: [{ _key: 'span', _type: 'span', text: 'A paragraph.', marks: null }],
+        },
+        {
+          _key: 'unset-style',
+          _type: 'block',
+          style: null,
+          listItem: null,
+          level: null,
+          markDefs: null,
+          children: [{ _key: 'unset-span', _type: 'span', text: 'Unset style.', marks: null }],
+        },
+      ],
+    });
+
+    // When
+    const result = await getPost('web-development', 'semantic-html');
+
+    // Then
+    expect(result?.body[0]).toMatchObject({
+      _type: 'block',
+      style: 'normal',
+      listItem: null,
+      level: null,
+      markDefs: [{ href: null }],
+      children: [{ text: 'A paragraph.', marks: null }],
+    });
+    expect(result?.body[1]).toMatchObject({
+      _type: 'block',
+      style: null,
+      markDefs: null,
+    });
+  });
+
   it('should return null when Sanity has no matching post', async () => {
     // Given
     inMemoryClient.setData(POST_BY_SLUG_QUERY, null);
