@@ -9,7 +9,6 @@
   width: 100%;
   padding: 56px 24px;
   overflow: hidden;
-  border: 1px solid $blog-stroke;
   border-radius: 12px;
   background: $blog-surface;
   text-align: center;
@@ -58,6 +57,7 @@
 
   img {
     flex-shrink: 0;
+    transform: scaleX(-1);
   }
 
   @media (hover: hover) {

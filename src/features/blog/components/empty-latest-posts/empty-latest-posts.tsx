@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, FilePenLine } from 'lucide-react';
+import { ArrowUpRight, PenLine } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import styles from '@/features/blog/components/empty-latest-posts/empty-latest-posts.module.scss';
 
@@ -7,25 +7,17 @@ export const EmptyLatestPosts = async () => {
   const latestPostsTranslations = await getTranslations('Blog.latestPosts');
 
   return (
-    <section className={styles.section} aria-labelledby='latest-posts-heading'>
-      <div className={styles.heading}>
-        <h2 id='latest-posts-heading' className={styles.headingTitle}>
-          {latestPostsTranslations('title')}
-        </h2>
-        <p className={styles.headingDescription}>{latestPostsTranslations('emptyDescription')}</p>
-      </div>
-
+    <section aria-labelledby='latest-posts-heading'>
+      <h2 id='latest-posts-heading'>{latestPostsTranslations('title')}</h2>
       <div className={styles.empty}>
-        <div className={styles.iconFrame}>
-          <FilePenLine className={styles.icon} size={24} strokeWidth={1.6} absoluteStrokeWidth aria-hidden='true' />
+        <PenLine size={38} aria-hidden='true' />
+        <div>
+          <h3>{latestPostsTranslations('emptyTitle')}</h3>
+          <p>{latestPostsTranslations('emptyBody')}</p>
         </div>
-        <div className={styles.message}>
-          <p className={styles.emptyTitle}>{latestPostsTranslations('emptyTitle')}</p>
-          <p className={styles.emptyBody}>{latestPostsTranslations('emptyBody')}</p>
-        </div>
-        <Link href='/about-me' className={styles.aboutLink}>
+        <Link href='/about-me'>
           {latestPostsTranslations('aboutMe')}
-          <ArrowUpRight className={styles.arrow} size={18} strokeWidth={1.6} absoluteStrokeWidth aria-hidden='true' />
+          <ArrowUpRight size={18} aria-hidden='true' />
         </Link>
       </div>
     </section>

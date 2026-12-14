@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight, Braces } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { BlogCategory } from '@/features/blog/contracts/categories';
 import styles from '@/features/blog/components/category-card/category-card.module.scss';
@@ -13,35 +13,26 @@ export const CategoryCard = ({ category }: CategoryCardProps) => {
   const blogTranslations = useTranslations('Blog');
 
   return (
-    <article className={styles.card}>
-      {category.image && (
-        <div className={styles.cover}>
-          <Image
-            src={category.image.url}
-            alt={category.image.alt ?? ''}
-            fill
-            unoptimized
-            className={styles.coverImage}
-          />
-        </div>
-      )}
-      <div className={styles.content}>
-        <h3 className={styles.title}>
-          <Link href={`/blog/${category.slug}`} className={styles.link}>
-            {category.title}
-          </Link>
-        </h3>
-        {category.description && <p className={styles.description}>{category.description}</p>}
-        <div className={styles.footer}>
-          <p className={styles.postCount}>
-            {blogTranslations('postCount', {
-              count: category.postCount,
-              formattedCount: String(category.postCount),
-            })}
-          </p>
-          <ArrowRight className={styles.arrow} size={18} strokeWidth={1.6} absoluteStrokeWidth aria-hidden='true' />
-        </div>
+    <Link href={`/blog/${category.slug}`} className={styles.card}>
+      <div className={styles.cover}>
+        {category.image ? (
+          <Image src={category.image.url} alt={category.image.alt ?? ''} fill unoptimized />
+        ) : (
+          <Braces size={64} aria-hidden='true' />
+        )}
       </div>
-    </article>
+      <div className={styles.copy}>
+        <span className={styles.arrow}>
+          <ArrowUpRight aria-hidden='true' />
+        </span>
+        <h3>{category.title}</h3>
+        {category.description && <p>{category.description}</p>}
+        {category.postCount > 0 && (
+          <span className={styles.count}>
+            {blogTranslations('postCount', { count: category.postCount, formattedCount: String(category.postCount) })}
+          </span>
+        )}
+      </div>
+    </Link>
   );
 };

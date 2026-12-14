@@ -18,52 +18,22 @@ export const LatestPosts = async ({ posts }: LatestPostsProps) => {
   });
 
   return (
-    <section className={styles.section} aria-labelledby='latest-posts-heading'>
-      <div className={styles.heading}>
-        <h2 id='latest-posts-heading' className={styles.headingTitle}>
-          {latestPostsTranslations('title')}
-        </h2>
-        <p className={styles.headingDescription}>{latestPostsTranslations('description')}</p>
+    <section aria-labelledby='latest-posts-heading'>
+      <h2 id='latest-posts-heading'>{latestPostsTranslations('title')}</h2>
+      <div className={styles.posts}>
+        {posts.map((post) => (
+          <Link className={styles.card} key={post._id} href={`/blog/${post.primaryCategory.slug}/${post.slug}`}>
+            <small>
+              {post.primaryCategory.title} · {publishedDateFormatter.format(new Date(post.publishedAt))}
+            </small>
+            <h3>{post.title}</h3>
+            <span>
+              {latestPostsTranslations('readingTime', { minutes: post.estimatedReadingTime })}
+              <ArrowUpRight aria-hidden='true' />
+            </span>
+          </Link>
+        ))}
       </div>
-
-      <ul className={styles.posts}>
-        {posts.map((post) => {
-          const titleId = `latest-post-${post._id}`;
-
-          return (
-            <li key={post._id}>
-              <Link
-                href={`/blog/${post.primaryCategory.slug}/${post.slug}`}
-                className={styles.post}
-                aria-labelledby={titleId}
-              >
-                <div className={styles.publication}>
-                  <p>{publishedDateFormatter.format(new Date(post.publishedAt))}</p>
-                  <p>{post.primaryCategory.title}</p>
-                </div>
-                <div className={styles.information}>
-                  <h3 id={titleId} className={styles.title}>
-                    {post.title}
-                  </h3>
-                  <p className={styles.readingTime}>
-                    {latestPostsTranslations('readingTime', { minutes: post.estimatedReadingTime })}
-                  </p>
-                </div>
-                <span className={styles.readPost}>
-                  {latestPostsTranslations('readPost')}
-                  <ArrowUpRight
-                    className={styles.arrow}
-                    size={18}
-                    strokeWidth={1.6}
-                    absoluteStrokeWidth
-                    aria-hidden='true'
-                  />
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
     </section>
   );
 };

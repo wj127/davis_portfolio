@@ -18,35 +18,34 @@ export default async function BlogPage() {
 
       <div className={styles.content}>
         <header className={styles.hero}>
-          <h1 className={styles.title}>{blogTranslations('title')}</h1>
-          <p className={styles.lead}>{blogTranslations('description')}</p>
-        </header>
-
-        <section className={styles.section} aria-labelledby='blog-categories-heading'>
-          <div className={styles.sectionHeading}>
-            <h2 id='blog-categories-heading' className={styles.sectionTitle}>
-              {blogTranslations('categories.title')}
-            </h2>
-            <p className={styles.sectionDescription}>{blogTranslations('categories.description')}</p>
-          </div>
-
-          <ul className={styles.categories}>
-            {categories.map((category) => (
-              <li key={category._id}>
-                <CategoryCard category={category} />
-              </li>
+          <svg className={styles.art} viewBox='0 0 540 260' aria-hidden='true' fill='none' stroke='currentColor'>
+            <circle cx='317' cy='127' r='85' fill='currentColor' opacity='.13' />
+            <circle cx='317' cy='127' r='71' strokeWidth='2' />
+            {Array.from({ length: 28 }, (_, i) => (
+              <path
+                key={i}
+                opacity={1 - i * 0.029}
+                d={`M-20 ${200 + i * 3} Q85 ${234 - i * 3} 169 ${148 + i * 4} T340 ${137 + i * 4} Q431 ${195 + i * 5} 560 ${65 + i * 6}`}
+              />
             ))}
-          </ul>
+          </svg>
+          <div>
+            <h1>{blogTranslations('title')}</h1>
+            <p>{blogTranslations('description')}</p>
+          </div>
+        </header>
+        <section aria-labelledby='blog-categories-heading'>
+          <h2 id='blog-categories-heading'>{blogTranslations('categories.title')}</h2>
+          <div className={styles.grid}>
+            {categories.map((category) => (
+              <CategoryCard key={category._id} category={category} />
+            ))}
+          </div>
         </section>
-
-        <section aria-labelledby='latest-posts-heading'>
-          <Suspense fallback={<LatestPostsSectionFallback />}>
-            <LatestPostsSection />
-          </Suspense>
-        </section>
+        <Suspense fallback={<LatestPostsSectionFallback />}>
+          <LatestPostsSection />
+        </Suspense>
       </div>
-
-      {/* <BlogFooter /> */}
     </div>
   );
 }
