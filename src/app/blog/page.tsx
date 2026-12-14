@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { Bruno_Ace } from 'next/font/google';
 import { getTranslations } from 'next-intl/server';
 import { getCategories } from '@/features/blog/blog.data';
 import { CategoryCard } from '@/features/blog/components/category-card/category-card';
@@ -9,6 +10,8 @@ import {
 } from '@/features/blog/components/latest-posts-section/latest-posts-section';
 import styles from '@/app/blog/blog.module.scss';
 
+const brunoAce = Bruno_Ace({ subsets: ['latin'], weight: '400', variable: '--blog-heading-font' });
+
 export default async function BlogPage() {
   const [blogTranslations, categories] = await Promise.all([getTranslations('Blog'), getCategories()]);
 
@@ -16,7 +19,7 @@ export default async function BlogPage() {
     <div className={styles.page}>
       <LagoonGlassBackground />
 
-      <div className={styles.content}>
+      <div className={`${styles.content} ${brunoAce.variable}`}>
         <header className={styles.hero}>
           <svg className={styles.art} viewBox='0 0 540 260' aria-hidden='true' fill='none' stroke='currentColor'>
             <circle cx='317' cy='127' r='85' fill='currentColor' opacity='.13' />
