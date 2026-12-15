@@ -63,6 +63,15 @@
   color: $blog-text;
 }
 
+.item .itemText {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemText .list {
+  margin-top: 14px;
+}
+
 .quote {
   display: flex;
   flex-direction: column;

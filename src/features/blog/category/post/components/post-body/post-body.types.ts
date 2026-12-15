@@ -14,6 +14,11 @@ export type PostInlineTextProps = {
   block: PostTextBlock;
 };
 
+export type NestedListItem = {
+  block: PostTextBlock;
+  children: NestedListItem[];
+};
+
 export type PostBodyGroup =
   | { kind: 'text'; block: PostTextBlock }
   | { kind: 'list'; listItem: 'bullet' | 'number'; blocks: PostTextBlock[] }

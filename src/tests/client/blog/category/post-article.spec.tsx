@@ -105,6 +105,51 @@ describe('post article', () => {
     expect(paragraph.querySelector('a')).toBeNull();
   });
 
+  it('should restart numbering inside a nested numbered list', () => {
+    // Given
+    render(
+      <PostArticle
+        post={{
+          ...post,
+          body: [
+            {
+              _key: 'first',
+              _type: 'block',
+              style: 'normal',
+              listItem: 'number',
+              level: 1,
+              children: [{ _key: 'first-span', _type: 'span', text: 'First item' }],
+            },
+            {
+              _key: 'nested',
+              _type: 'block',
+              style: 'normal',
+              listItem: 'number',
+              level: 2,
+              children: [{ _key: 'nested-span', _type: 'span', text: 'Nested item' }],
+            },
+            {
+              _key: 'second',
+              _type: 'block',
+              style: 'normal',
+              listItem: 'number',
+              level: 1,
+              children: [{ _key: 'second-span', _type: 'span', text: 'Second item' }],
+            },
+          ],
+        }}
+      />,
+    );
+
+    // Then
+    const nestedItem = screen.getByText('Nested item').closest('li');
+    const secondItem = screen.getByText('Second item').closest('li');
+    expect(nestedItem?.querySelector('[class*="marker"]')?.textContent).toBe('1.');
+    expect(nestedItem?.parentElement?.tagName).toBe('OL');
+    expect(nestedItem?.parentElement?.parentElement?.closest('li')?.textContent).toContain('First item');
+    expect(secondItem?.querySelector('[class*="marker"]')?.textContent).toBe('2.');
+  });
+
   it('should copy a code block', async () => {
     // Given
     const writeText = vi.fn<(source: string) => Promise<void>>().mockResolvedValue(undefined);

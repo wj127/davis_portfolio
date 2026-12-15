@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 import { PostCodeBlock } from '@/features/blog/category/post/components/post-code-block/post-code-block';
 import type {
+  NestedListItem,
   PostBodyGroup,
   PostBodyProps,
   PostInlineTextProps,
@@ -89,7 +90,38 @@ const groupPostBody = (blocks: BlogPostBlock[]) => {
   return groups;
 };
 
-const listIndent = (level?: number | null) => (level && level > 1 ? { paddingLeft: (level - 1) * 16 } : undefined);
+const nestListBlocks = (blocks: PostTextBlock[]) => {
+  const root: NestedListItem[] = [];
+  const ancestry: { level: number; children: NestedListItem[] }[] = [{ level: 0, children: root }];
+
+  blocks.forEach((block) => {
+    const level = block.level ?? 1;
+    while (ancestry.length > 1 && (ancestry.at(-1)?.level ?? 0) >= level) ancestry.pop();
+    const nestedItem: NestedListItem = { block, children: [] };
+    ancestry.at(-1)?.children.push(nestedItem);
+    ancestry.push({ level, children: nestedItem.children });
+  });
+
+  return root;
+};
+
+const renderNestedList = (listItems: NestedListItem[], listItem: 'bullet' | 'number', listKey?: string) => {
+  const ListTag = listItem === 'number' ? 'ol' : 'ul';
+
+  return (
+    <ListTag key={listKey} className={styles.list}>
+      {listItems.map((listItemNode, itemIndex) => (
+        <li key={listItemNode.block._key} className={styles.item}>
+          <span className={styles.marker}>{listItem === 'number' ? `${itemIndex + 1}.` : '•'}</span>
+          <div className={styles.itemText}>
+            <PostInlineText block={listItemNode.block} />
+            {listItemNode.children.length > 0 && renderNestedList(listItemNode.children, listItem)}
+          </div>
+        </li>
+      ))}
+    </ListTag>
+  );
+};
 
 const headingClassName = {
   h1: styles.heading1,
@@ -157,19 +189,7 @@ export const PostBody = ({ body }: PostBodyProps) => {
         if (group.kind === 'quote') return renderQuote(group.quote._key, group.quote.text, group.quote.attribution);
         if (group.kind === 'image') return renderImage(group.image);
 
-        const ListTag = group.listItem === 'number' ? 'ol' : 'ul';
-        return (
-          <ListTag key={group.blocks[0]?._key} className={styles.list}>
-            {group.blocks.map((block, itemIndex) => (
-              <li key={block._key} className={styles.item} style={listIndent(block.level)}>
-                <span className={styles.marker}>{group.listItem === 'number' ? `${itemIndex + 1}.` : '•'}</span>
-                <span className={styles.itemText}>
-                  <PostInlineText block={block} />
-                </span>
-              </li>
-            ))}
-          </ListTag>
-        );
+        return renderNestedList(nestListBlocks(group.blocks), group.listItem, group.blocks[0]?._key);
       })}
     </div>
   );

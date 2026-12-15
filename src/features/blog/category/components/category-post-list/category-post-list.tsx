@@ -94,11 +94,13 @@ export function CategoryPostList({
 
   return (
     <ul className={postsClassName}>
-      {posts.map((post, index) => (
-        <li key={post._id}>
-          <CategoryPostCard categorySlug={categorySlug} post={post} arriveIndex={index} />
-        </li>
-      ))}
+      {[initialPage, ...data].flatMap((page) =>
+        page.posts.map((post, indexOnPage) => (
+          <li key={post._id}>
+            <CategoryPostCard categorySlug={categorySlug} post={post} arriveIndex={indexOnPage} />
+          </li>
+        )),
+      )}
       {Array.from({ length: pendingCards }, (_, index) => (
         <li key={`skeleton-${index}`} aria-hidden='true' className={styles.skeleton}>
           <div className={styles.cover} />

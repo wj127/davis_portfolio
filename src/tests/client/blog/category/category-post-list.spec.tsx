@@ -108,6 +108,9 @@ describe('category infinite scroll', () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(fetcher).toHaveBeenCalledWith(`/api/blog/web?${new URLSearchParams(cursor)}`);
     expect(screen.getAllByRole('article')).toHaveLength(12);
+    expect(screen.getByRole('link', { name: 'Post 6' }).style.animationDelay).toBe('400ms');
+    expect(screen.getByRole('link', { name: 'Post 7' }).style.animationDelay).toBe('0ms');
+    expect(screen.getByRole('link', { name: 'Post 12' }).style.animationDelay).toBe('400ms');
     expect(screen.getByTestId('category-posts-sentinel')).toBeDefined();
     cleanup();
     setup(cache, 'other');
