@@ -1,0 +1,83 @@
+@import 'src/styles/varibales';
+
+.block {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid $blog-stroke;
+  border-radius: 12px;
+  background: $blog-surface;
+  font-family: var(--font-post-code), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 0 20px;
+  border-bottom: 1px solid $blog-stroke;
+}
+
+.label {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: $blog-text-muted;
+}
+
+.copy {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $blog-text-strong;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $blog-accent;
+    outline-offset: 3px;
+  }
+}
+
+.source {
+  --post-code-foreground: #{$blog-text};
+  --post-code-background: transparent;
+  --post-code-token-keyword: #{$blog-accent};
+  --post-code-token-string: #f3d19c;
+  --post-code-token-string-expression: #f3d19c;
+  --post-code-token-comment: #8ea0bf;
+  --post-code-token-function: #c5d0ff;
+  --post-code-token-constant: #f0a8c8;
+  --post-code-token-parameter: #{$blog-text-strong};
+  --post-code-token-punctuation: #{$blog-text-muted};
+  --post-code-token-link: #{$blog-accent};
+  --post-code-token-inserted: #9ddeb5;
+  --post-code-token-deleted: #f0a8a8;
+  --post-code-token-changed: #f3d19c;
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--post-code-foreground);
+
+  code {
+    font-family: inherit;
+  }
+
+  :global(.line) {
+    display: block;
+  }
+
+  :global(.line.highlighted) {
+    margin: 0 -20px;
+    padding: 0 20px;
+    background: rgba(113, 226, 244, 0.12);
+    box-shadow: inset 2px 0 0 $blog-accent;
+  }
+}

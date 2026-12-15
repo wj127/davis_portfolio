@@ -296,6 +296,18 @@
       "title": "Explorar por categoría",
       "description": "Explora por categoría. Empieza por lo que más te interese."
     },
+    "categoryPage": {
+      "audio": "Audio",
+      "video": "Vídeo",
+      "back": "Todas las categorías",
+      "posts": "Publicaciones",
+      "sort": "Más recientes primero",
+      "loading": "Cargando más publicaciones…",
+      "loadError": "No se pudieron cargar más publicaciones.",
+      "retry": "Volver a intentar",
+      "emptyTitle": "Todavía no hay publicaciones",
+      "emptyBody": "En esta categoría todavía no hay nada. Sigo escribiendo estas notas."
+    },
     "postCount": "{count, plural, one {{formattedCount} artículo publicado} other {{formattedCount} artículos publicados}}",
     "latestPosts": {
       "title": "Últimas publicaciones",
@@ -306,6 +318,23 @@
       "readPost": "Leer publicación",
       "readingTime": "{minutes} min de lectura",
       "aboutMe": "Conóceme"
+    },
+    "postPage": {
+      "listen": "Escucha este artículo",
+      "narratedBy": "Narrado por una voz clonada de Davis",
+      "play": "Reproducir audio",
+      "pause": "Pausar audio",
+      "timeline": "Línea de tiempo del audio",
+      "timelineValue": "{current} de {total}",
+      "loadingAudio": "Cargando audio",
+      "playbackRate": "Velocidad de reproducción {rate}",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "youtubeCaption": "Vídeo de YouTube · Subtítulos disponibles",
+      "watchOnYouTube": "Ver en YouTube",
+      "relatedTitle": "Sigue explorando",
+      "relatedDescription": "Más de {category}.",
+      "backToCategory": "Volver a {category}"
     },
     "footer": {
       "copyright": "© {year} MRDAVIS · Hecho con curiosidad.",

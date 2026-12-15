@@ -1,0 +1,49 @@
+@import 'src/styles/varibales';
+
+.related {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 40px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: $blog-text-strong;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: $blog-text-muted;
+  }
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+    min-width: 0;
+  }
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

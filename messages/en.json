@@ -296,6 +296,18 @@
       "title": "Browse by category",
       "description": "Browse by category. Start with what you’re curious about."
     },
+    "categoryPage": {
+      "audio": "Audio",
+      "video": "Video",
+      "back": "All categories",
+      "posts": "Published posts",
+      "sort": "Newest first",
+      "loading": "Loading more posts…",
+      "loadError": "Could not load more posts.",
+      "retry": "Try again",
+      "emptyTitle": "No posts yet",
+      "emptyBody": "Nothing in this category yet. I’m still writing these notes."
+    },
     "postCount": "{count, plural, one {{formattedCount} published post} other {{formattedCount} published posts}}",
     "latestPosts": {
       "title": "Latest Posts",
@@ -306,6 +318,23 @@
       "readPost": "Read post",
       "readingTime": "{minutes} min read",
       "aboutMe": "Get to know me"
+    },
+    "postPage": {
+      "listen": "Listen to this article",
+      "narratedBy": "Narrated by a cloned voice of Davis",
+      "play": "Play audio",
+      "pause": "Pause audio",
+      "timeline": "Audio timeline",
+      "timelineValue": "{current} of {total}",
+      "loadingAudio": "Loading audio",
+      "playbackRate": "Playback speed {rate}",
+      "copy": "Copy",
+      "copied": "Copied",
+      "youtubeCaption": "YouTube video · Captions available",
+      "watchOnYouTube": "Watch on YouTube",
+      "relatedTitle": "Keep exploring",
+      "relatedDescription": "More from {category}.",
+      "backToCategory": "Back to {category}"
     },
     "footer": {
       "copyright": "© {year} MRDAVIS · Built with curiosity.",

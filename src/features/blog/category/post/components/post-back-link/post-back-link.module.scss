@@ -1,0 +1,37 @@
+@import 'src/styles/varibales';
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid $blog-stroke;
+  border-radius: 8px;
+  background: $blog-surface;
+  color: $blog-text-strong;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: normal;
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+
+  img {
+    flex-shrink: 0;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: $blog-accent;
+      background: $blog-surface-hover;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blog-accent;
+    outline-offset: 3px;
+  }
+}

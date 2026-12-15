@@ -1,0 +1,34 @@
+@import 'src/styles/varibales';
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.meta {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: $blog-text-muted;
+}
+
+.title {
+  margin: 0;
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: $blog-text-strong;
+  text-wrap: balance;
+
+  @media screen and (min-width: $blog-desktop-breakpoint) {
+    font-size: 39px;
+  }
+}
+
+.excerpt {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: $blog-text-muted;
+}

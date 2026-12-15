@@ -8,6 +8,9 @@ export default defineConfig({
     pool: 'forks',
     clearMocks: true,
     restoreMocks: true,
+    expect: {
+      requireAssertions: true,
+    },
     projects: [
       {
         extends: true,

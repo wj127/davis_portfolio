@@ -121,6 +121,55 @@ describe('Blog Actions', () => {
       expect(category.image?.alt).toBe('laptop with code and essential technologies');
     });
 
+    it('should accept a category with no description and no image', async () => {
+      // Given
+      inMemoryClient.setData(CATEGORIES_QUERY, [
+        {
+          _id: '4',
+          title: 'Career',
+          slug: 'career',
+          description: null,
+          image: null,
+          postCount: 0,
+        },
+      ]);
+
+      // When
+      const [category] = await getCategories();
+
+      // Then
+      expect(category).toMatchObject({
+        title: 'Career',
+        slug: 'career',
+        description: null,
+        postCount: 0,
+      });
+      expect(category.image).toBeUndefined();
+    });
+
+    it('should accept a category cover whose optional image fields are null', async () => {
+      // Given
+      inMemoryClient.setData(CATEGORIES_QUERY, [
+        {
+          ...CATEGORY_WITH_COVER,
+          image: {
+            ...CATEGORY_WITH_COVER.image,
+            alt: null,
+            caption: null,
+            crop: null,
+            hotspot: null,
+          },
+        },
+      ]);
+
+      // When
+      const [category] = await getCategories();
+
+      // Then
+      expect(category.image?.url).toMatch(/^https:\/\/cdn\.sanity\.io\/images\/some-project-id\/production\//);
+      expect(category.image?.alt).toBeUndefined();
+    });
+
     it('should throw an error if the categories are not valid', async () => {
       // Given
       inMemoryClient.setData(CATEGORIES_QUERY, [
